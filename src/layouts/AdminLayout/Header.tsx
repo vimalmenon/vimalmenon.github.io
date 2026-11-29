@@ -21,6 +21,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import {
   Avatar,
@@ -47,7 +48,8 @@ import {
 
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const isAdminArea = location.pathname.startsWith('/admin');
+  const pathname = usePathname();
+  const isAdminArea = pathname?.startsWith('/admin') ?? false;
 
   const navigation = [
     {
@@ -82,14 +84,14 @@ export const Header = () => {
 
   const isActive = React.useCallback(
     (path: string) => {
-      if (!location?.pathname) return false;
+      if (!pathname) return false;
 
       if (path === '/') {
-        return location.pathname === '/';
+        return pathname === '/';
       }
-      return location.pathname.startsWith(path);
+      return pathname.startsWith(path);
     },
-    [location?.pathname]
+    [pathname]
   );
 
   return (

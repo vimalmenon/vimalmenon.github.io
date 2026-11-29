@@ -23,6 +23,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import {
   Badge,
@@ -47,8 +48,8 @@ import { IAdminLayoutProps } from './AdminLayout';
 import { Header } from './Header';
 
 export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
-  // const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
+  const pathname = usePathname();
 
   const navigation = [
     {
@@ -86,7 +87,7 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
     navigation.find((nav) => isActive(nav.href, nav.exact)) || navigation[0];
 
   const getPageActions = () => {
-    const currentPath = location.pathname;
+    const currentPath = pathname ?? '';
 
     switch (true) {
       case currentPath === '/admin':
@@ -112,12 +113,12 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
   };
 
   const isActive = (path: string, exact = false) => {
-    if (!location?.pathname) return false;
+    if (!pathname) return false;
 
     if (exact) {
-      return location.pathname === path;
+      return pathname === path;
     }
-    return location.pathname.startsWith(path);
+    return pathname.startsWith(path);
   };
 
   const SidebarContent = ({ isMobile = false }) => (
@@ -381,7 +382,7 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
             <div className="h-full">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={location?.pathname}
+                  key={pathname}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
