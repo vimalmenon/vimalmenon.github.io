@@ -147,11 +147,21 @@ export const Footer: React.FC = () => (
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-muted-foreground">
-              <Link href="#" className="hover:text-primary transition-colors whitespace-nowrap">
-                Privacy Policy
+              <Link
+                href="https://github.com/vimalmenon"
+                className="hover:text-primary transition-colors whitespace-nowrap"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                GitHub
               </Link>
-              <Link href="#" className="hover:text-primary transition-colors whitespace-nowrap">
-                Terms of Service
+              <Link
+                href="https://www.linkedin.com/in/real-vimal-menon/"
+                className="hover:text-primary transition-colors whitespace-nowrap"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                LinkedIn
               </Link>
             </div>
           </div>

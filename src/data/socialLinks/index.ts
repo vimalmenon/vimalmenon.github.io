@@ -17,7 +17,7 @@ export const socialLinks = [
   },
   {
     color: 'hover:text-green-600',
-    href: 'realvimalmenon@proton.me',
+    href: 'mailto:realvimalmenon@proton.me',
     icon: Icons.Mail,
     name: 'Email',
     type: 'function',

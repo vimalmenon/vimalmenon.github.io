@@ -73,7 +73,7 @@ export const AdminSidebarContent: React.FC = () => (
           <AvatarFallback>VM</AvatarFallback>
         </Avatar>
         <div className="flex-1 min-w-0">
-          <p className="text-sm truncate">vimal@example.com</p>
+          <p className="text-sm truncate">realvimalmenon@proton.me</p>
         </div>
       </div>
       <Button variant="outline" size="sm" className="w-full justify-start">

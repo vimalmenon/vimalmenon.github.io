@@ -14,6 +14,9 @@ import {
 } from 'lucide-react';
 import * as motion from 'motion/react-client';
 
+import Image from 'next/image';
+import Link from 'next/link';
+
 import {
   Badge,
   Button,
@@ -22,7 +25,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  ImageWithFallback,
 } from '@components';
 
 export const Home: React.FC = () => {
@@ -30,7 +32,7 @@ export const Home: React.FC = () => {
     {
       company: 'Société Générale (SocGen).',
       description:
-        'Leading full-stack development projects using React, Node.js, and cloud technologies. Mentoring junior developers and architecting scalable solutions.',
+        'Building the front end and the FastAPI services behind it for a platform where engineers provision, manage and retire server infrastructure. React and TypeScript, Kubernetes and GitHub Actions for deploys, with ownership through to production.',
       duration: 'Sept 2021 - Present',
       id: 1,
       location: 'Hong Kong',
@@ -41,7 +43,7 @@ export const Home: React.FC = () => {
     {
       company: 'Luxoft Hong Kong Pte. Limited.',
       description:
-        'Developed and maintained web applications serving 100k+ users. Implemented CI/CD pipelines and improved application performance by 40%.',
+        'Set the team coding standards and put the tooling behind them, built the shared component library, and restructured data flow and application state to cut wasted renders.',
       duration: '2020 - 2021',
       id: 2,
       location: 'Hong Kong',
@@ -52,7 +54,7 @@ export const Home: React.FC = () => {
     {
       company: 'Capgemini Hong Kong Limited.',
       description:
-        'Built responsive web applications from ground up. Collaborated with design team to implement pixel-perfect UI components.',
+        'Built responsive React applications and the component and test structure the team kept using, mentoring junior developers and settling requirements with adjacent teams.',
       duration: '2019 - 2020',
       id: 3,
       location: 'Hong Kong',
@@ -132,10 +134,12 @@ export const Home: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <Button size="lg" className="group w-full sm:w-auto">
-                  View My Work
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+                <Link href="/release" className="w-full sm:w-auto">
+                  <Button size="lg" className="group w-full sm:w-auto">
+                    View My Work
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Button>
+                </Link>
                 <a href="./vimal-menon.pdf" target="_blank" className="w-full sm:w-auto">
                   <Button size="lg" variant="outline" className="w-full sm:w-auto">
                     <Download className="mr-2 h-4 w-4" />
@@ -167,7 +171,7 @@ export const Home: React.FC = () => {
                   </a>
                 </Button>
                 <Button size="icon" variant="ghost" asChild>
-                  <a href="mailto:vimal@example.com">
+                  <a href="mailto:realvimalmenon@proton.me">
                     <Mail className="h-5 w-5" />
                     <span className="sr-only">Email</span>
                   </a>
@@ -185,10 +189,14 @@ export const Home: React.FC = () => {
               <div className="aspect-square max-w-md mx-auto relative">
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-2xl transform rotate-3"></div>
                 <div className="relative bg-card border rounded-2xl overflow-hidden shadow-xl">
-                  <ImageWithFallback
-                    src="./profile.jpg?w=500&h=500&fit=crop&crop=face"
+                  <Image
                     alt="Vimal Menon"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
+                    height={500}
+                    priority
+                    sizes="(max-width: 768px) 90vw, 448px"
+                    src="/profile.jpg"
+                    width={500}
                   />
                 </div>
               </div>
@@ -247,7 +255,11 @@ export const Home: React.FC = () => {
 
                   {/* Content */}
                   <div className="flex-1 pb-12">
-                    <div className="bg-card border rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div
+                      className={`bg-card rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow border ${
+                        exp.type === 'current' ? 'border-primary/40 ring-1 ring-primary/20' : ''
+                      }`}
+                    >
                       {/* Header */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
                         <div>
@@ -255,7 +267,7 @@ export const Home: React.FC = () => {
                           <p className="text-primary font-medium">{exp.company}</p>
                         </div>
                         {exp.type === 'current' && (
-                          <Badge variant="secondary" className="mt-2 sm:mt-0 w-fit">
+                          <Badge className="mt-2 sm:mt-0 w-fit bg-primary text-primary-foreground">
                             Current
                           </Badge>
                         )}
@@ -349,6 +361,39 @@ export const Home: React.FC = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
+            <h2 className="text-3xl font-bold mb-4">Education</h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <Card>
+              <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <CardTitle className="text-lg">Bachelor of Commerce</CardTitle>
+                  <CardDescription>University of Mumbai</CardDescription>
+                </div>
+                <span className="text-sm text-muted-foreground">2004 &ndash; 2007</span>
+              </CardHeader>
+            </Card>
+          </motion.div>
         </div>
       </section>
     </div>
