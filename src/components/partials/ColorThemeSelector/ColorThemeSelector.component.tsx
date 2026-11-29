@@ -34,7 +34,7 @@ export function ColorThemeSelector(): JSX.Element {
   );
 }
 
-export function CompactThemeSelector() {
+export function CompactThemeSelector(): JSX.Element {
   return (
     <div className="space-y-2.5">
       {/* <ModeThemeSelector /> */}

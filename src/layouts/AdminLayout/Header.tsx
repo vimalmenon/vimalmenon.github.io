@@ -46,7 +46,7 @@ import {
   ThemeToggle,
 } from '@components';
 
-export const Header = () => {
+export const Header = (): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const isAdminArea = pathname?.startsWith('/admin') ?? false;
