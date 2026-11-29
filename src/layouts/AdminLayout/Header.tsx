@@ -73,13 +73,6 @@ export const Header = (): React.JSX.Element => {
       icon: Package,
       name: 'Release',
     },
-    {
-      badge: isAdminArea ? 'Active' : null,
-      description: 'Admin dashboard',
-      href: '/admin',
-      icon: Settings,
-      name: 'Admin',
-    },
   ];
 
   const isActive = React.useCallback(
@@ -191,17 +184,10 @@ export const Header = (): React.JSX.Element => {
                 <Link key={item.name} href={item.href}>
                   <Button
                     variant={itemIsActive ? 'default' : 'ghost'}
-                    className={`flex items-center space-x-2 transition-all duration-200 ${
-                      itemIsActive && isAdminArea && item.href === '/admin'
-                        ? 'bg-primary/90 shadow-md'
-                        : ''
-                    }`}
+                    className="flex items-center space-x-2 transition-all duration-200"
                   >
                     <item.icon className="h-4 w-4" />
                     <span>{item.name}</span>
-                    {item.href === '/admin' && isAdminArea && (
-                      <div className="w-1.5 h-1.5 bg-primary-foreground rounded-full opacity-80"></div>
-                    )}
                   </Button>
                 </Link>
               );
