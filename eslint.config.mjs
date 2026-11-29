@@ -6,6 +6,7 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import pluginReact from 'eslint-plugin-react';
 import sort from 'eslint-plugin-sort';
 import storybook from 'eslint-plugin-storybook';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -21,6 +22,16 @@ export default [
     settings: {
       react: {
         version: 'detect',
+      },
+    },
+  },
+  {
+    // Plain .js/.cjs files here are CommonJS config (postcss, jest), so they
+    // need Node globals or `module`/`require` trip no-undef.
+    files: ['**/*.js', '**/*.cjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
       },
     },
   },

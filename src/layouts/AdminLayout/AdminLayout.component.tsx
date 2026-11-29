@@ -83,10 +83,16 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
     },
   ];
 
-  const getCurrentPage = () =>
+  type PageAction = {
+    icon: React.ElementType;
+    label: string;
+    variant: 'default' | 'outline';
+  };
+
+  const getCurrentPage = (): (typeof navigation)[number] =>
     navigation.find((nav) => isActive(nav.href, nav.exact)) || navigation[0];
 
-  const getPageActions = () => {
+  const getPageActions = (): PageAction[] => {
     const currentPath = pathname ?? '';
 
     switch (true) {
@@ -112,7 +118,7 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
     }
   };
 
-  const isActive = (path: string, exact = false) => {
+  const isActive = (path: string, exact = false): boolean => {
     if (!pathname) return false;
 
     if (exact) {
@@ -121,7 +127,7 @@ export const AdminLayout: React.FC<IAdminLayoutProps> = ({ children }) => {
     return pathname.startsWith(path);
   };
 
-  const SidebarContent = ({ isMobile = false }) => (
+  const SidebarContent = ({ isMobile = false }): React.JSX.Element => (
     <div className="flex flex-col h-full bg-card/95 backdrop-blur-sm">
       {/* Compact Header - Search Only */}
       <div className="p-3 border-b border-border/50">

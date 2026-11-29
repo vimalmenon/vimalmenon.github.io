@@ -1,6 +1,6 @@
 'use client';
 
-import { JSX } from 'react';
+import { type ElementType, JSX } from 'react';
 
 import { motion, Variants } from 'framer-motion';
 import {
@@ -129,7 +129,7 @@ export function Release(): JSX.Element {
     }
   };
 
-  const getTypeIcon = (type: string) => {
+  const getTypeIcon = (type: string): ElementType => {
     switch (type) {
       case 'major':
         return Rocket;
