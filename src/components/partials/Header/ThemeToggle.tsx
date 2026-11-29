@@ -140,15 +140,16 @@ export function ColorThemeSelector(): JSX.Element {
   const { colorTheme, setColorTheme } = useTheme();
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-medium">Colors:</span>
-      <div className="flex gap-1">
+    <div className="space-y-2">
+      <span className="text-xs font-medium text-muted-foreground">Color theme</span>
+      <div className="grid grid-cols-7 gap-1">
         {colorThemeOptions.map((option) => (
           <Button
             key={option.value}
             variant="ghost"
             size="icon"
-            className={`w-8 h-8 p-0 rounded-full border-2 transition-all ${
+            aria-label={option.name}
+            className={`h-8 w-8 rounded-full border-2 p-0 transition-all ${
               colorTheme === option.value
                 ? 'border-primary scale-110'
                 : 'border-transparent hover:border-muted-foreground'

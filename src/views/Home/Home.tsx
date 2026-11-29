@@ -132,12 +132,12 @@ export const Home: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <Button size="lg" className="group">
+                <Button size="lg" className="group w-full sm:w-auto">
                   View My Work
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
-                <a href="./vimal-menon.pdf" target="_blank">
-                  <Button size="lg" variant="outline">
+                <a href="./vimal-menon.pdf" target="_blank" className="w-full sm:w-auto">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
                     <Download className="mr-2 h-4 w-4" />
                     Download Resume
                   </Button>
