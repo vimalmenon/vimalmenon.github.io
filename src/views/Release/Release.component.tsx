@@ -3,17 +3,7 @@
 import { type ElementType, JSX } from 'react';
 
 import { motion, Variants } from 'framer-motion';
-import {
-  Calendar,
-  Code,
-  Download,
-  ExternalLink,
-  Github,
-  Globe,
-  Package,
-  Rocket,
-  Star,
-} from 'lucide-react';
+import { Calendar, Code, ExternalLink, Github, Globe, Package, Rocket, Star } from 'lucide-react';
 
 import {
   Badge,
@@ -29,88 +19,94 @@ import {
 export function Release(): JSX.Element {
   const projects = [
     {
-      date: '2024-02-20',
+      date: '2026-11-29',
+      demo: null,
       description:
-        'A comprehensive dashboard template built with React and TypeScript, featuring modern design and powerful components.',
-      downloads: '15.2k',
+        'GitOps repository for my k3s homelab cluster on Raspberry Pis: ArgoCD applications, manifests, and the Cloudflare tunnel reference config, all reconciled from git.',
       id: 1,
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop',
-      name: 'React Dashboard Kit',
-      stars: '3.1k',
-      status: 'Latest',
-      tags: ['React', 'TypeScript', 'Dashboard'],
+      image: 'https://opengraph.githubassets.com/1/vimalmenon/homelab-army',
+      language: 'Python',
+      name: 'homelab-army',
+      stars: '1',
+      status: 'Active',
+      tags: ['Kubernetes', 'k3s', 'ArgoCD', 'GitOps'],
       type: 'major',
-      version: 'v3.0.0',
+      url: 'https://github.com/vimalmenon/homelab-army',
     },
     {
-      date: '2024-02-15',
+      date: '2026-11-28',
+      demo: null,
       description:
-        'Modern UI components built with Tailwind CSS and Radix primitives for building beautiful interfaces.',
-      downloads: '22.8k',
+        'Backend services running on the homelab cluster: FastAPI applications deployed through the same GitOps pipeline, with secrets pulled from Infisical.',
       id: 2,
-      image: 'https://images.unsplash.com/photo-1558655146-9f40138e1ac8?w=600&h=300&fit=crop',
-      name: 'UI Component Library',
-      stars: '4.2k',
-      status: 'Stable',
-      tags: ['React', 'Components', 'Tailwind'],
-      type: 'minor',
-      version: 'v2.4.0',
-    },
-    {
-      date: '2024-02-10',
-      description:
-        'Lightweight toolkit for building REST APIs with Node.js and Express, including authentication and validation.',
-      downloads: '8.5k',
-      id: 3,
-      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=300&fit=crop',
-      name: 'API Development Toolkit',
-      stars: '1.9k',
-      status: 'Stable',
-      tags: ['Node.js', 'API', 'Express'],
-      type: 'patch',
-      version: 'v1.2.1',
-    },
-    {
-      date: '2024-01-25',
-      description:
-        'Fast and flexible static site generator with markdown support and customizable themes.',
-      downloads: '6.3k',
-      id: 4,
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop',
-      name: 'Static Site Generator',
-      stars: '1.2k',
-      status: 'New',
-      tags: ['Static Site', 'Markdown', 'JAMstack'],
+      image: 'https://opengraph.githubassets.com/1/vimalmenon/micro-army',
+      language: 'Python',
+      name: 'micro-army',
+      stars: '1',
+      status: 'Active',
+      tags: ['FastAPI', 'Python', 'Kubernetes'],
       type: 'major',
-      version: 'v1.0.0',
+      url: 'https://github.com/vimalmenon/micro-army',
     },
     {
-      date: '2024-01-15',
+      date: '2026-11-29',
+      demo: 'https://vimalmenon.com',
       description:
-        'Command-line tools to streamline development workflow with project scaffolding and automation.',
-      downloads: '4.1k',
-      id: 5,
-      image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=600&h=300&fit=crop',
-      name: 'Developer Tools CLI',
-      stars: '890',
-      status: 'Beta',
-      tags: ['CLI', 'DevTools', 'Automation'],
+        'This site. Next.js and TypeScript, statically exported and deployed to GitHub Pages on every push that passes lint, type-check and build.',
+      id: 3,
+      image: 'https://opengraph.githubassets.com/1/vimalmenon/vimalmenon.github.io',
+      language: 'TypeScript',
+      name: 'vimalmenon.github.io',
+      stars: '0',
+      status: 'Active',
+      tags: ['Next.js', 'TypeScript', 'Tailwind'],
       type: 'minor',
-      version: 'v0.8.0',
+      url: 'https://github.com/vimalmenon/vimalmenon.github.io',
     },
     {
-      date: '2024-01-08',
+      date: '2024-05-19',
+      demo: 'https://krishivmenon.com',
       description:
-        'Collection of smooth CSS animations and transitions for modern web applications.',
-      downloads: '11.7k',
-      id: 6,
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=300&fit=crop',
-      name: 'CSS Animation Library',
-      stars: '2.5k',
+        'Static site built with Next.js and React, deployed to S3 through GitHub Actions, with CloudFront in front of it.',
+      id: 4,
+      image: 'https://opengraph.githubassets.com/1/vimalmenon/krishivmenon.com',
+      language: 'TypeScript',
+      name: 'krishivmenon.com',
+      stars: '1',
       status: 'Stable',
-      tags: ['CSS', 'Animation', 'Library'],
+      tags: ['Next.js', 'React', 'AWS S3'],
       type: 'minor',
-      version: 'v2.1.0',
+      url: 'https://github.com/vimalmenon/krishivmenon.com',
+    },
+    {
+      date: '2023-07-08',
+      demo: null,
+      description:
+        'The API layer behind krishivmenon.com: TypeScript handlers backing the site content.',
+      id: 5,
+      image: 'https://opengraph.githubassets.com/1/vimalmenon/api.krishivmenon.com',
+      language: 'TypeScript',
+      name: 'api.krishivmenon.com',
+      stars: '1',
+      status: 'Stable',
+      tags: ['TypeScript', 'API'],
+      type: 'patch',
+      url: 'https://github.com/vimalmenon/api.krishivmenon.com',
+    },
+    {
+      date: '2026-09-07',
+      demo: null,
+      description:
+        'Working through Rust the slow way: exercises, notes and small programs, kept public so the progress is visible.',
+      id: 6,
+      image: 'https://opengraph.githubassets.com/1/vimalmenon/learn-rust',
+      language: 'Rust',
+      name: 'learn-rust',
+      stars: '0',
+      status: 'Active',
+      tags: ['Rust', 'Learning'],
+      type: 'patch',
+      url: 'https://github.com/vimalmenon/learn-rust',
     },
   ];
 
@@ -122,6 +118,8 @@ export function Release(): JSX.Element {
         return 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white';
       case 'beta':
         return 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white';
+      case 'active':
+        return 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white';
       case 'stable':
         return 'bg-gradient-to-r from-gray-500 to-gray-600 text-white';
       default:
@@ -190,10 +188,10 @@ export function Release(): JSX.Element {
         {/* Quick Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 max-w-2xl mx-auto">
           {[
-            { icon: Download, label: 'Total Downloads', value: '68K+' },
-            { icon: Star, label: 'GitHub Stars', value: '14.6K+' },
-            { icon: Rocket, label: 'Active Projects', value: '6' },
-            { icon: Code, label: 'Languages', value: '8+' },
+            { icon: Code, label: 'Public Repositories', value: '38' },
+            { icon: Star, label: 'GitHub Stars', value: '4' },
+            { icon: Globe, label: 'Languages', value: '9' },
+            { icon: Rocket, label: 'Years in Software', value: '16' },
           ].map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -252,7 +250,7 @@ export function Release(): JSX.Element {
                       <TypeIcon className="h-4 w-4 text-white" />
                     </div>
                     <Badge className="bg-black/20 backdrop-blur-sm text-white border-white/30 font-semibold">
-                      {project.version}
+                      {project.language}
                     </Badge>
                   </div>
                 </div>
@@ -282,12 +280,8 @@ export function Release(): JSX.Element {
                   <div className="flex items-center justify-between text-sm text-muted-foreground">
                     <div className="flex items-center space-x-4">
                       <div className="flex items-center space-x-1">
-                        <Download className="h-3 w-3" />
-                        <span>{project.downloads}</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
                         <Star className="h-3 w-3" />
-                        <span>{project.stars}</span>
+                        <span>{project.stars} stars</span>
                       </div>
                     </div>
                     <div className="flex items-center space-x-1">
@@ -298,17 +292,33 @@ export function Release(): JSX.Element {
 
                   {/* Action Buttons */}
                   <div className="flex items-center space-x-3 pt-2">
-                    <Button variant="outline" size="sm" className="flex-1 rounded-xl">
-                      <Github className="h-4 w-4 mr-2" />
-                      Code
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 rounded-xl bg-gradient-to-r from-primary to-purple-500"
+                    <a
+                      className="flex-1"
+                      href={project.url}
+                      rel="noopener noreferrer"
+                      target="_blank"
                     >
-                      <Globe className="h-4 w-4 mr-2" />
-                      Demo
-                    </Button>
+                      <Button variant="outline" size="sm" className="w-full rounded-xl">
+                        <Github className="h-4 w-4 mr-2" />
+                        Code
+                      </Button>
+                    </a>
+                    {project.demo ? (
+                      <a
+                        className="flex-1"
+                        href={project.demo}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <Button
+                          size="sm"
+                          className="w-full rounded-xl bg-gradient-to-r from-primary to-purple-500"
+                        >
+                          <Globe className="h-4 w-4 mr-2" />
+                          Live
+                        </Button>
+                      </a>
+                    ) : null}
                   </div>
                 </CardContent>
               </Card>

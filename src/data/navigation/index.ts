@@ -24,11 +24,11 @@ export const blogs: INavigationItem = {
 export const Release: INavigationItem = {
   breadcrumb: [
     { icon: 'Home', name: 'Home', url: '/' },
-    { icon: 'Package', name: 'Release', url: '' },
+    { icon: 'Package', name: 'Projects', url: '' },
   ],
   exact: true,
   icon: 'Package',
-  name: 'Release',
+  name: 'Projects',
   segments: ['/release'],
   url: '/release',
 };
